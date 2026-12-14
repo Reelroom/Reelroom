@@ -520,7 +520,7 @@ function watchPage(v,n){
   <div class="box">${v.year} · ${label(v)}</div>
  </div><aside class="next">${side}</aside></div>`;
  if(show)episodeControls(v,n);
- autoNext(v,n);
+ if(!iphone)autoNext(v,n);
  const toggle=(btn,map,off,on)=>{const set=()=>{const s=!!map[v.id];btn.setAttribute('aria-pressed',s);btn.querySelector('span').textContent=s?on:off};btn.onclick=()=>{map[v.id]=!map[v.id];save();set();toast(map[v.id]?on:'Removed')};set()};
  toggle($('#like'),store.liked,'Like','Liked');
 }
